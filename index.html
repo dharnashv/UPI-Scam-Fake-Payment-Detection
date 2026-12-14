@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPI Scam & Fake Payment Detection System | AI-Powered Cyber Defense</title>
+  
+  <!-- Modern Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & Chart.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- App Styles & VFX -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+</head>
+<body>
+
+  <!-- Interactive Cyber Background Particle Canvas -->
+  <canvas id="cyber-bg-canvas"></canvas>
+
+  <!-- Real-time Cyber Threat Ticker -->
+  <div class="threat-ticker-wrap">
+    <div class="ticker-badge">
+      <i class="fa-solid fa-radar"></i> THREAT RADAR
+    </div>
+    <div class="ticker-content">
+      <span>🚨 <strong>NEW ALERT:</strong> Phishing VPA <code>sbi_kyc_refund@ybl</code> reported across 14 merchants</span>
+      <span>⚡ <strong>NPCI NOTICE:</strong> FakePay v4.2 spoof generator APK signature flagged</span>
+      <span>🛡️ <strong>DEFENSE ACTIVE:</strong> 15+ Forensic Heuristics & Scikit-Learn Random Forest Engine online</span>
+      <span>⚠️ <strong>REMINDER:</strong> Entering your UPI PIN always DEBITS money — never needed to receive funds!</span>
+    </div>
+  </div>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <a href="#" class="logo-brand" onclick="switchTab('scanner'); return false;">
+      <div class="logo-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="logo-text">
+        <h1>UPIShield</h1>
+        <p><span class="live-indicator"></span>AI Cyber Defense System</p>
+      </div>
+    </a>
+
+    <!-- Center Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab-btn active" data-tab="scanner" onclick="switchTab('scanner')">
+        <i class="fa-solid fa-magnifying-glass-chart"></i> OCR Scanner
+      </button>
+      <button class="nav-tab-btn" data-tab="qr-scan" onclick="switchTab('qr-scan')">
+        <i class="fa-solid fa-qrcode"></i> QR Analyzer
+      </button>
+      <button class="nav-tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
+        <i class="fa-solid fa-id-card-clip"></i> VPA Lookup
+      </button>
+      <button class="nav-tab-btn" data-tab="reports" onclick="switchTab('reports')">
+        <i class="fa-solid fa-triangle-exclamation"></i> Fraud Feed
+      </button>
+      <button class="nav-tab-btn" data-tab="history" onclick="switchTab('history')">
+        <i class="fa-solid fa-clock-rotate-left"></i> History
+      </button>
+      <button class="nav-tab-btn" data-tab="quiz" onclick="switchTab('quiz')">
+        <i class="fa-solid fa-graduation-cap"></i> Scam Quiz
+      </button>
+      <button class="nav-tab-btn" data-tab="admin" onclick="switchTab('admin')">
+        <i class="fa-solid fa-chart-line"></i> Admin Portal
+      </button>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Audio FX Toggle -->
+      <button class="icon-btn" id="sound-toggle-btn" title="Sound Effects Enabled" onclick="CyberEffects.toggleSound()">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode" onclick="toggleTheme()">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      
+      <!-- Login / User Button -->
+      <div id="auth-buttons-container">
+        <button class="btn-secondary btn-cyber-glow" onclick="openModal('auth-modal')">
+          <i class="fa-solid fa-user-lock"></i> <span id="auth-btn-label">Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Global Safety Banner -->
+    <div class="safety-warning-banner tilt-card">
+      <div class="banner-content">
+        <div class="banner-icon"><i class="fa-solid fa-shield-virus"></i></div>
+        <div class="banner-text">
+          <h4>Golden Rule of UPI Cybersecurity</h4>
+          <p>A screenshot alone is NEVER proof of funds received. Always verify direct credit in your official Bank or UPI Application account balance!</p>
+        </div>
+      </div>
+      <button class="btn-secondary btn-cyber-glow" style="font-size: 0.78rem; padding: 0.35rem 0.8rem;" onclick="switchTab('quiz')">
+        Take Defense Quiz <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- =========================================================================
+         TAB 1: OCR SCREENSHOT SCANNER & FRAUD DETECTION
+         ========================================================================= -->
+    <section id="tab-scanner" class="tab-content active">
+      <div class="scanner-grid">
+        
+        <!-- Left Column: Upload & Samples -->
+        <div class="scanner-upload-col">
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem;">
+              <i class="fa-solid fa-file-invoice-dollar" style="color: var(--accent-cyan);"></i> Analyze Payment Screenshot
+            </h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+              Upload any GPay, PhonePe, Paytm, or BHIM transaction screenshot to detect forged numbers, spoof apps, and phishing handles.
+            </p>
+
+            <!-- Dropzone Box with Holographic HUD -->
+            <div class="dropzone-box hud-scan-container" id="upload-dropzone">
+              <div class="hud-grid-overlay"></div>
+              <div class="hologram-laser"></div>
+              <input type="file" id="screenshot-file-input" accept="image/png, image/jpeg, image/jpg, image/webp" style="display: none;">
+              
+              <div class="dropzone-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <div class="dropzone-text">
+                <h3>Drag & Drop Screenshot Here</h3>
+                <p>or click to browse from device (PNG, JPG, WEBP)</p>
+              </div>
+
+              <!-- Live Forensic Progress Bar -->
+              <div class="forensic-progress-bar">
+                <div class="forensic-progress-fill" id="forensic-progress-fill"></div>
+              </div>
+              <div class="scan-terminal-log" id="scan-terminal-log">
+                ⚡ Initializing forensic scanner matrix...
+              </div>
+
+              <button class="btn-primary btn-cyber-glow" style="margin-top: 1rem;" onclick="document.getElementById('screenshot-file-input').click()">
+                <i class="fa-solid fa-folder-open"></i> Choose Image File
+              </button>
+            </div>
+
+            <!-- Pre-loaded Sample Screenshots (For Instant 1-Click Demo) -->
+            <div class="sample-presets">
+              <h4><i class="fa-solid fa-bolt" style="color: var(--color-suspicious);"></i> 1-Click Interactive Test Samples:</h4>
+              <div class="sample-grid">
+                
+                <div class="sample-card tilt-card" onclick="scanSample('sample_genuine_gpay')">
+                  <div style="font-size: 1.4rem; color: #1a73e8;"><i class="fa-brands fa-google-pay"></i></div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 700;">Genuine GPay Transfer</div>
+                    <span class="sample-badge badge-verified">Valid 12-digit UTR</span>
+                  </div>
+                </div>
+
+                <div class="sample-card tilt-card" onclick="scanSample('sample_fake_paytm_spoof')">
+                  <div style="font-size: 1.4rem; color: #00baf2;"><i class="fa-solid fa-wallet"></i></div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 700;">FakePay Spoof App</div>
+                    <span class="sample-badge badge-fraud">8-digit Spoof ID</span>
+                  </div>
+                </div>
+
+                <div class="sample-card tilt-card" onclick="scanSample('sample_phonepe_phishing')">
+                  <div style="font-size: 1.4rem; color: #5f259f;"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 700;">PhonePe Phishing Handle</div>
+                    <span class="sample-badge badge-fraud">Fake Support VPA</span>
+                  </div>
+                </div>
+
+                <div class="sample-card tilt-card" onclick="scanSample('sample_reverse_qr_scam')">
+                  <div style="font-size: 1.4rem; color: var(--color-fraud);"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 700;">Reverse QR Collect Trap</div>
+                    <span class="sample-badge badge-fraud">Debit Request</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Manual Data Entry Collapse -->
+            <div style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+              <details>
+                <summary style="font-size: 0.82rem; color: var(--text-muted); cursor: pointer; font-weight: 600;">
+                  <i class="fa-solid fa-keyboard"></i> Or verify parameters manually without image
+                </summary>
+                <form id="manual-analysis-form" style="margin-top: 1rem;" onsubmit="submitManualAnalysis(event)">
+                  <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" step="any" id="manual-amount" class="form-control" placeholder="e.g. 5000" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Receiver UPI ID (VPA)</label>
+                    <input type="text" id="manual-vpa" class="form-control" placeholder="e.g. merchant@okaxis" required>
+                  </div>
+                  <div class="form-group">
+                    <label>12-digit UTR / UPI Ref ID</label>
+                    <input type="text" id="manual-utr" class="form-control" placeholder="e.g. 409218390192">
+                  </div>
+                  <button type="submit" class="btn-primary btn-cyber-glow" style="width: 100%;">
+                    <i class="fa-solid fa-microchip"></i> Run Manual Fraud Engine
+                  </button>
+                </form>
+              </details>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Forensic Results & Diagnostics -->
+        <div class="scanner-results-col">
+          
+          <!-- Empty State Placeholder -->
+          <div id="scanner-placeholder" class="glass-panel tilt-card" style="padding: 3.5rem 2rem; text-align: center;">
+            <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">No Screenshot Analyzed Yet</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); max-width: 380px; margin: 0 auto;">
+              Upload an image or click any of the 1-click test samples on the left to see instant OCR parameter extraction, rule evaluation, and ML risk scores.
+            </p>
+          </div>
+
+          <!-- Active Results Card -->
+          <div id="scanner-results-card" class="glass-panel" style="display: none;">
+            
+            <!-- Verdict Header with Glow -->
+            <div id="result-verdict-header" class="verdict-header verdict-VERIFIED">
+              <div class="verdict-title-box">
+                <h3 id="result-verdict-title">Payment Verified</h3>
+                <p id="result-verdict-summary">Formally passed reference and handle checks.</p>
+              </div>
+              <div id="result-verdict-badge" style="font-size: 2rem;">
+                <i class="fa-solid fa-circle-check" style="color: var(--color-verified);"></i>
+              </div>
+            </div>
+
+            <!-- Risk Score Gauge with Count-Up Animation -->
+            <div class="risk-meter-container">
+              <div class="risk-circle-gauge">
+                <svg width="76" height="76">
+                  <circle cx="38" cy="38" r="32" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent"/>
+                  <circle id="risk-gauge-circle" cx="38" cy="38" r="32" stroke="var(--color-verified)" stroke-width="6" fill="transparent" stroke-dasharray="201" stroke-dashoffset="180"/>
+                </svg>
+                <div class="gauge-val" id="risk-score-value">0%</div>
+              </div>
+              <div class="risk-meter-info">
+                <h4>Fraud Risk Index</h4>
+                <p id="ml-prob-text">ML Risk Probability: 0% | Multi-Factor Heuristic Prior</p>
+              </div>
+            </div>
+
+            <!-- Extracted OCR Details Table -->
+            <table class="extracted-details-table">
+              <tbody>
+                <tr>
+                  <td>Detected App</td>
+                  <td id="res-app">Google Pay</td>
+                </tr>
+                <tr>
+                  <td>Transferred Amount</td>
+                  <td id="res-amount" style="color: var(--accent-cyan); font-size: 1rem;">₹ 2,500.00</td>
+                </tr>
+                <tr>
+                  <td>Payee UPI ID (VPA)</td>
+                  <td id="res-vpa">merchant@okhdfcbank</td>
+                </tr>
+                <tr>
+                  <td>Payee Name</td>
+                  <td id="res-name">Amit Sharma</td>
+                </tr>
+                <tr>
+                  <td>UPI Ref / UTR (12 Digits)</td>
+                  <td id="res-utr">409218390192</td>
+                </tr>
+                <tr>
+                  <td>Payment Status</td>
+                  <td id="res-status"><span class="sample-badge badge-verified">SUCCESS</span></td>
+                </tr>
+                <tr>
+                  <td>Timestamp / Date</td>
+                  <td id="res-date">02 Oct 2026, 11:20 AM</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Triggered Rules Section -->
+            <div style="padding: 1rem 1.25rem 0.25rem 1.25rem;">
+              <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                <i class="fa-solid fa-list-check"></i> Forensic Diagnostic Findings:
+              </h4>
+            </div>
+            <div class="rules-list" id="rules-container">
+              <!-- Dynamically Populated -->
+            </div>
+
+            <!-- Tailored Safety Guidance Checklist -->
+            <div class="guidance-box" id="guidance-container">
+              <h4><i class="fa-solid fa-shield-cat"></i> Mandatory Verification Steps:</h4>
+              <ul id="guidance-list">
+                <!-- Dynamically Populated -->
+              </ul>
+            </div>
+
+            <!-- Actions Bar -->
+            <div style="padding: 1rem 1.25rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+              <button class="btn-secondary btn-cyber-glow" onclick="window.print()" style="font-size: 0.82rem;">
+                <i class="fa-solid fa-print"></i> Export / Print Receipt
+              </button>
+              <button class="btn-secondary btn-cyber-glow" onclick="reportCurrentScan()" style="font-size: 0.82rem; color: var(--color-fraud);">
+                <i class="fa-solid fa-flag"></i> Report this VPA
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 2: QR CODE SECURITY ANALYZER WITH CYBER RETICLE
+         ========================================================================= -->
+    <section id="tab-qr-scan" class="tab-content">
+      <div class="glass-panel" style="padding: 2rem; max-width: 860px; margin: 0 auto;">
+        <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem;">
+          <i class="fa-solid fa-qrcode" style="color: var(--accent-cyan);"></i> UPI QR Code & Payload Security Analyzer
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Scammers trick sellers by sending QR codes and saying: <em>"Scan this to receive advance payment"</em>. Enter or paste the UPI URI / QR string to detect unauthorized collect requests.
+        </p>
+
+        <!-- Cyber Viewfinder Scanner Reticle -->
+        <div class="qr-viewfinder">
+          <div class="qr-corner corner-tl"></div>
+          <div class="qr-corner corner-tr"></div>
+          <div class="qr-corner corner-bl"></div>
+          <div class="qr-corner corner-br"></div>
+          <div class="qr-reticle-laser"></div>
+          <div style="font-size: 3.5rem; color: rgba(255,255,255,0.25);">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Paste UPI QR Payload / Link (upi://pay?...)</label>
+          <input type="text" id="qr-payload-input" class="form-control" placeholder="e.g. upi://pay?pa=scammer@upi&pn=Lottery&am=5000&cu=INR&tn=Refund" value="upi://pay?pa=sbi_kyc_refund@ybl&pn=Bank%20Support&am=5000&cu=INR&tn=Refund">
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <button class="btn-primary btn-cyber-glow" onclick="analyzeQrPayload()">
+            <i class="fa-solid fa-shield-virus"></i> Analyze QR Security
+          </button>
+          <button class="btn-secondary btn-cyber-glow" onclick="setQrSample('safe')">
+            Safe Merchant Sample
+          </button>
+          <button class="btn-secondary btn-cyber-glow" onclick="setQrSample('scam')">
+            Reverse QR Scam Sample
+          </button>
+        </div>
+
+        <!-- QR Analysis Results Box -->
+        <div id="qr-analysis-result" style="display: none;" class="glass-panel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 3: UPI ID (VPA) & PHONE NUMBER LOOKUP
+         ========================================================================= -->
+    <section id="tab-lookup" class="tab-content">
+      <div class="glass-panel" style="padding: 2rem; max-width: 860px; margin: 0 auto;">
+        <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem;">
+          <i class="fa-solid fa-id-card-clip" style="color: var(--accent-cyan);"></i> UPI ID & Phone Scam Blacklist Directory
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Search any UPI VPA or 10-digit mobile number to check its registration legitimacy against the national cybercrime blacklist database.
+        </p>
+
+        <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <input type="text" id="lookup-query-input" class="form-control" placeholder="e.g. sbi_kyc_refund@ybl or 9876543210" value="sbi_kyc_refund@ybl">
+          <button class="btn-primary btn-cyber-glow" onclick="performLookup()" style="white-space: nowrap;">
+            <i class="fa-solid fa-magnifying-glass"></i> Search Database
+          </button>
+        </div>
+
+        <div id="lookup-result-box" style="display: none;">
+          <!-- Dynamically Populated -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 4: FRAUD REPORTS & COMMUNITY FEED
+         ========================================================================= -->
+    <section id="tab-reports" class="tab-content">
+      <div class="scanner-grid">
+        
+        <!-- Left: Submit Report -->
+        <div class="glass-panel" style="padding: 1.75rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">
+            <i class="fa-solid fa-bullhorn" style="color: var(--color-fraud);"></i> Report Fraudulent UPI ID or Number
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Help protect the community. Reported identifiers are analyzed and instantly added to the threat intelligence database.
+          </p>
+
+          <form id="report-form" onsubmit="submitScamReport(event)">
+            <div class="form-group">
+              <label>Suspicious UPI ID (VPA)</label>
+              <input type="text" id="report-vpa" class="form-control" placeholder="e.g. fake_support@okaxis">
+            </div>
+            <div class="form-group">
+              <label>Scammer Phone Number</label>
+              <input type="text" id="report-phone" class="form-control" placeholder="e.g. 9876543210">
+            </div>
+            <div class="form-group">
+              <label>Scam Category</label>
+              <select id="report-category" class="form-control">
+                <option value="Fake Payment Screenshot">Fake Payment Screenshot (Spoof App)</option>
+                <option value="Reverse QR Scam">Reverse QR Scam (Scan to Receive Trick)</option>
+                <option value="Fake Customer Support">Fake Customer Support / Helpline</option>
+                <option value="Electricity Bill Disconnection">Electricity / Utility Bill Fraud</option>
+                <option value="Lottery & Cashback Phishing">Lottery, Prize or Cashback Link</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Claimed Amount (₹)</label>
+              <input type="number" id="report-amount" class="form-control" placeholder="e.g. 10000" value="0">
+            </div>
+            <div class="form-group">
+              <label>Incident Description & Modus Operandi</label>
+              <textarea id="report-desc" class="form-control" rows="3" placeholder="Describe how the scammer approached you and what screenshot or QR they sent..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-cyber-glow" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Submit Incident Report
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Recent Live Feed -->
+        <div class="glass-panel" style="padding: 1.75rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">
+            <i class="fa-solid fa-tower-broadcast" style="color: var(--accent-cyan);"></i> Live Cyber Defense Intelligence Feed
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Real-time verified reports shared by merchants and citizens across India.
+          </p>
+
+          <div id="reports-feed-container" style="display: flex; flex-direction: column; gap: 0.85rem; max-height: 520px; overflow-y: auto;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 5: SCAN HISTORY
+         ========================================================================= -->
+    <section id="tab-history" class="tab-content">
+      <div class="glass-panel" style="padding: 1.75rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2 style="font-size: 1.25rem; font-weight: 700;">
+              <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-cyan);"></i> Payment Scan History
+            </h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Review all past OCR extractions, UTR validations, and risk ratings.
+            </p>
+          </div>
+          
+          <div style="display: flex; gap: 0.5rem;">
+            <select id="history-filter-risk" class="form-control" style="width: auto;" onchange="loadHistory()">
+              <option value="">All Risk Levels</option>
+              <option value="VERIFIED">Verified Only</option>
+              <option value="SUSPICIOUS">Suspicious Only</option>
+              <option value="FAKE_FRAUD">Fake/Fraud Only</option>
+            </select>
+            <input type="text" id="history-search-input" class="form-control" style="width: 200px;" placeholder="Search UTR / VPA..." onkeyup="loadHistory()">
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="extracted-details-table" style="width: 100%;">
+            <thead>
+              <tr style="text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                <th style="padding: 0.75rem 1rem;">Scan ID</th>
+                <th style="padding: 0.75rem 1rem;">App / Target</th>
+                <th style="padding: 0.75rem 1rem;">Amount</th>
+                <th style="padding: 0.75rem 1rem;">UTR / Reference</th>
+                <th style="padding: 0.75rem 1rem;">Risk Level</th>
+                <th style="padding: 0.75rem 1rem;">Date</th>
+                <th style="padding: 0.75rem 1rem;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 6: "SPOT THE FAKE" EDUCATIONAL SIMULATOR QUIZ
+         ========================================================================= -->
+    <section id="tab-quiz" class="tab-content">
+      <div class="glass-panel" style="padding: 2rem; max-width: 860px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h2 style="font-size: 1.5rem; font-weight: 800;">UPI Scam Awareness Simulator</h2>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 500px; margin: 0 auto;">
+            Test your ability to spot spoofed payment proofs, deceptive QR codes, and phishing handles.
+          </p>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="quiz-results-card" style="display: none; text-align: center; padding: 2rem;" class="glass-panel tilt-card">
+          <h3 id="quiz-rank-title" style="font-size: 1.3rem; font-weight: 700;">Scam Hunter Master 🏆</h3>
+          <p id="quiz-score-text" style="font-size: 1.1rem; color: var(--accent-cyan); margin: 0.5rem 0;">You scored 4 / 4 (100%)</p>
+          <button class="btn-primary btn-cyber-glow" onclick="initQuiz()" style="margin-top: 1rem;">
+            <i class="fa-solid fa-rotate-right"></i> Retake Simulator
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         TAB 7: ADMIN INTELLIGENCE & ANALYTICS DASHBOARD
+         ========================================================================= -->
+    <section id="tab-admin" class="tab-content">
+      <div>
+        <!-- Stats Summary Counters -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          
+          <div class="glass-panel tilt-card" style="padding: 1.25rem;">
+            <div style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">TOTAL SCANS ANALYZED</div>
+            <div id="admin-stat-total" style="font-size: 1.8rem; font-weight: 800; color: var(--accent-cyan); margin-top: 0.2rem;">0</div>
+          </div>
+
+          <div class="glass-panel tilt-card" style="padding: 1.25rem;">
+            <div style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">FAKE PROOFS INTERCEPTED</div>
+            <div id="admin-stat-fake" style="font-size: 1.8rem; font-weight: 800; color: var(--color-fraud); margin-top: 0.2rem;">0</div>
+          </div>
+
+          <div class="glass-panel tilt-card" style="padding: 1.25rem;">
+            <div style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">FRAUD DETECTION RATE</div>
+            <div id="admin-stat-rate" style="font-size: 1.8rem; font-weight: 800; color: var(--color-suspicious); margin-top: 0.2rem;">0%</div>
+          </div>
+
+          <div class="glass-panel tilt-card" style="padding: 1.25rem;">
+            <div style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">BLACKLISTED IDENTIFIERS</div>
+            <div id="admin-stat-blacklist" style="font-size: 1.8rem; font-weight: 800; color: #a855f7; margin-top: 0.2rem;">0</div>
+          </div>
+
+        </div>
+
+        <!-- Charts Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem;">
+              <i class="fa-solid fa-chart-pie" style="color: var(--accent-cyan);"></i> App Spoofing Market Share
+            </h4>
+            <div style="height: 240px; position: relative;">
+              <canvas id="app-dist-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem;">
+              <i class="fa-solid fa-chart-bar" style="color: var(--color-fraud);"></i> Fraud Vector Breakdown
+            </h4>
+            <div style="height: 240px; position: relative;">
+              <canvas id="scam-dist-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blacklist Management Table -->
+        <div class="glass-panel" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h4 style="font-size: 1rem; font-weight: 700;">
+              <i class="fa-solid fa-ban" style="color: var(--color-fraud);"></i> Threat Intelligence Blacklist Management
+            </h4>
+            <button class="btn-primary btn-cyber-glow" style="font-size: 0.82rem;" onclick="openAddBlacklistModal()">
+              <i class="fa-solid fa-plus"></i> Add Blacklist Entry
+            </button>
+          </div>
+          
+          <div style="overflow-x: auto;">
+            <table class="extracted-details-table">
+              <thead>
+                <tr style="text-align: left; color: var(--text-muted); font-size: 0.8rem;">
+                  <th>VPA Address</th>
+                  <th>Phone Number</th>
+                  <th>Category</th>
+                  <th>Severity</th>
+                  <th>Reports</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-blacklist-table-body">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3 id="auth-modal-title" style="font-size: 1.25rem; font-weight: 700;">Account Login</h3>
+        <button class="icon-btn" onclick="closeModal('auth-modal')" style="border: none;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="auth-form" onsubmit="submitAuthForm(event)">
+        <div class="form-group">
+          <label>Username or Email</label>
+          <input type="text" id="auth-username" class="form-control" placeholder="admin or demo_user" required>
+        </div>
+        
+        <div class="form-group" id="auth-email-group" style="display: none;">
+          <label>Email Address</label>
+          <input type="email" id="auth-email" class="form-control" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary btn-cyber-glow" style="width: 100%; margin-top: 0.5rem;" id="auth-submit-btn">
+          Sign In
+        </button>
+
+        <div style="text-align: center; margin-top: 1rem; font-size: 0.82rem; color: var(--text-secondary);">
+          <span id="auth-switch-prompt">Don't have an account?</span> 
+          <a href="#" style="color: var(--accent-cyan); font-weight: 600;" id="auth-switch-link" onclick="toggleAuthMode(); return false;">Create one</a>
+        </div>
+
+        <div style="margin-top: 1.25rem; padding: 0.75rem; background: rgba(0,210,255,0.06); border-radius: var(--radius-sm); font-size: 0.76rem; color: var(--text-muted);">
+          <strong>Demo Logins:</strong><br>
+          • Admin: <code>admin</code> / <code>admin123</code><br>
+          • User: <code>demo_user</code> / <code>demo123</code>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Blacklist Modal -->
+  <div class="modal-overlay" id="add-blacklist-modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 700;">Add Threat Blacklist Entry</h3>
+        <button class="icon-btn" onclick="closeModal('add-blacklist-modal')" style="border: none;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="add-blacklist-form" onsubmit="submitNewBlacklist(event)">
+        <div class="form-group">
+          <label>Suspicious UPI ID (VPA)</label>
+          <input type="text" id="bl-vpa" class="form-control" placeholder="e.g. fake_paytm_refund@ybl">
+        </div>
+        <div class="form-group">
+          <label>Scammer Phone Number</label>
+          <input type="text" id="bl-phone" class="form-control" placeholder="e.g. 9812345678">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="bl-category" class="form-control">
+            <option value="Fake Bank KYC">Fake Bank KYC</option>
+            <option value="Reverse QR Scam">Reverse QR Scam</option>
+            <option value="Fake Customer Support">Fake Customer Support</option>
+            <option value="Spoof App User">Spoof App User</option>
+            <option value="Lottery Scam">Lottery Scam</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Severity</label>
+          <select id="bl-severity" class="form-control">
+            <option value="CRITICAL">CRITICAL</option>
+            <option value="HIGH" selected>HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Investigative Notes</label>
+          <textarea id="bl-notes" class="form-control" rows="2" placeholder="Details of complaint or FIR..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-cyber-glow" style="width: 100%;">
+          <i class="fa-solid fa-plus"></i> Save to Blacklist
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p><strong>UPI Scam & Fake Payment Detection System</strong> • Academic CSE Cybersecurity & AI Project</p>
+    <p style="margin-top: 0.3rem;">Engine: Multi-Factor Heuristic Rule Engine + Scikit-Learn Random Forest Classifier + OCR Text Parser</p>
+    <p style="margin-top: 0.3rem; color: var(--text-muted);">Important Notice: This system provides diagnostic risk analysis. Always cross-verify incoming transactions inside your bank account statement.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/effects.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/scanner.js"></script>
+  <script src="/js/qr_scanner.js"></script>
+  <script src="/js/lookup.js"></script>
+  <script src="/js/report.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/quiz.js"></script>
+  <script src="/js/admin.js"></script>
+
+</body>
+</html>

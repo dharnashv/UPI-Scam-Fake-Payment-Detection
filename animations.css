@@ -1,0 +1,283 @@
+/* ==========================================================================
+   UPI Shield - Ultra High-End Cyber UI Effects & Micro-animations
+   ========================================================================== */
+
+/* 1. Cyber Canvas Particle Background */
+#cyber-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 2. Cyber Threat Ticker Bar */
+.threat-ticker-wrap {
+  width: 100%;
+  background: rgba(10, 13, 20, 0.92);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.4rem 1rem;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ticker-badge {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  letter-spacing: 0.05em;
+  animation: pulseBadge 1.5s infinite;
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: tickerScroll 28s linear infinite;
+  color: var(--text-secondary);
+}
+
+.ticker-content span {
+  margin-right: 2.5rem;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes pulseBadge {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(0.96); }
+}
+
+/* 3. Holographic HUD Scan Line & Grid Overlay */
+.hud-scan-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.hud-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 210, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+.is-scanning .hud-grid-overlay {
+  opacity: 1;
+}
+
+.hologram-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #00d2ff, #3b82f6, #00d2ff, transparent);
+  box-shadow: 
+    0 0 10px #00d2ff,
+    0 0 25px #00d2ff,
+    0 0 50px rgba(0, 210, 255, 0.6);
+  z-index: 10;
+  display: none;
+}
+
+.is-scanning .hologram-laser {
+  display: block;
+  animation: cyberLaser 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes cyberLaser {
+  0% { top: 2%; opacity: 0.3; }
+  50% { opacity: 1; height: 5px; }
+  100% { top: 96%; opacity: 0.3; }
+}
+
+/* 4. Forensic Step-by-Step Terminal Loader */
+.forensic-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: 0.75rem 0;
+  display: none;
+}
+
+.is-scanning .forensic-progress-bar {
+  display: block;
+}
+
+.forensic-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+  box-shadow: 0 0 12px var(--accent-cyan);
+  transition: width 0.35s ease;
+}
+
+.scan-terminal-log {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  display: none;
+  margin-top: 0.4rem;
+  animation: blinkCursor 0.8s infinite;
+}
+
+.is-scanning .scan-terminal-log {
+  display: block;
+}
+
+/* 5. 3D Tilt Card Glow & Hover Transform */
+.tilt-card {
+  transition: transform 0.15s ease-out, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 12px 30px -5px rgba(0, 210, 255, 0.15), 0 0 1px 1px rgba(0, 210, 255, 0.2);
+}
+
+/* 6. Neon Glow Status Banners */
+.glow-verified {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.glow-suspicious {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.glow-fraud {
+  box-shadow: 0 0 35px rgba(239, 68, 68, 0.35);
+  border-color: rgba(239, 68, 68, 0.6) !important;
+  animation: pulseCriticalThreat 1.8s infinite;
+}
+
+@keyframes pulseCriticalThreat {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.45);
+  }
+}
+
+/* 7. Bounding Box Highlight Overlay for OCR Fields */
+.ocr-bounding-box {
+  position: absolute;
+  border: 2px solid var(--accent-cyan);
+  background: rgba(0, 210, 255, 0.15);
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+  border-radius: 4px;
+  pointer-events: none;
+  animation: popBox 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popBox {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 8. QR Viewfinder Scanner Reticle */
+.qr-viewfinder {
+  width: 220px;
+  height: 220px;
+  margin: 1.5rem auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+}
+
+.qr-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+}
+
+.corner-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
+.corner-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 6px; }
+.corner-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
+.corner-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+
+.qr-reticle-laser {
+  position: absolute;
+  width: 90%;
+  height: 2px;
+  background: #00d2ff;
+  box-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff;
+  animation: qrReticleMove 2s ease-in-out infinite alternate;
+}
+
+@keyframes qrReticleMove {
+  0% { top: 10%; opacity: 0.4; }
+  100% { top: 90%; opacity: 1; }
+}
+
+/* 9. Button Ripple / Cyber Click Effect */
+.btn-cyber-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cyber-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: rotate(30deg) translateY(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-cyber-glow:hover::after {
+  transform: rotate(30deg) translateY(100%);
+}
+
+/* 10. Shimmer Skeleton Loader */
+.skeleton-box {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
